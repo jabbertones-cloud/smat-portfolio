@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = resolve(import.meta.dirname, '..');
 const dest = resolve(process.argv[2] || await mkdtemp(join(tmpdir(), 'smatdesigns-stage-')));
-const dirs = ['.well-known', 'a-plus-content', 'assets', 'bimi', 'brands',
+const dirs = ['.well-known', 'a-plus-content', 'assets', 'bimi',
   'case-studies', 'contact', 'images', 'privacy', 'security', 'services', 'software', 'terms'];
 const files = ['.nojekyll', '404.html', '_headers', '_worker.js', 'index.html', 'robots.txt', 'sitemap.xml'];
 await mkdir(dest, { recursive: true });
