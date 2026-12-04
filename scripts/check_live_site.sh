@@ -7,7 +7,7 @@ REVISION='2026-10-25-ahrefs-social-asset'
 
 # A 200 status is insufficient: old Pages setups can return the homepage
 # for every unknown path. Test distinct real page content and TLS as well.
-paths=("/" "/software/" "/services/" "/case-studies/" "/contact/" "/privacy/" "/terms/" "/a-plus-content/" "/security/" "/brands/zit-happens/")
+paths=("/" "/software/" "/services/" "/case-studies/" "/contact/" "/privacy/" "/terms/" "/a-plus-content/" "/security/")
 # The expected title text differs for every page, preventing fallback 200s from passing.
 needles=(
   "SMAT Designs | Software, Ecommerce & Design Studio"
@@ -19,7 +19,6 @@ needles=(
   "Terms of Service"
   "Amazon A+ Content Services"
   "Security and Incident Reporting"
-  "Zit Happens | Beauty Accessories"
 )
 
 fail=0
@@ -58,6 +57,8 @@ for path in /sitemap.xml /robots.txt; do
     echo "PASS $path status=200"
   fi
 done
+
+python3 "$(dirname "$0")/check_zit_canonical.py" --smat-base "$BASE" || fail=1
 
 # Production-only controls that a static build cannot prove.
 canonical="$(curl -sSL --max-time 15 "$BASE/" | grep -F '<link rel="canonical" href="https://smatdesigns.com/">' || true)"

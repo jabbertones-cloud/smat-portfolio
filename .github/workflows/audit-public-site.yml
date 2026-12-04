@@ -28,5 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test live link audit rules
         run: python3 -m unittest discover -s scripts -p 'test_live_links.py'
+      - name: Check cross-domain brand canonical contract
+        run: python3 scripts/check_zit_canonical.py --smat-base https://smatdesigns.com
       - name: Audit real production links and media
         run: python3 scripts/audit_live_links.py --base https://smatdesigns.com

@@ -29,13 +29,19 @@ jobs:
         run: python3 -m unittest discover -s scripts -p 'test_ci_public_runner_policy.py'
       - name: Check website before deployment
         run: python3 scripts/check_site.py
+      - name: Test exact cross-domain canonical redirect
+        run: node --test scripts/test_zit_canonical.mjs
+      - name: Test curated Pages package
+        run: node --test scripts/test_pages_package.mjs
+      - name: Prepare curated public release
+        run: node scripts/package_pages.mjs "$RUNNER_TEMP/smat-pages-release"
       - name: Deploy with supported Cloudflare Wrangler action
         id: deploy
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 793e209ea35f2e064b4b49b168a26c22
-          command: pages deploy . --project-name=smatdesigns --branch=main
+          command: pages deploy ${{ runner.temp }}/smat-pages-release --project-name=smatdesigns --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
       - name: Verify published production website
         run: bash scripts/check_live_site.sh https://smatdesigns.com

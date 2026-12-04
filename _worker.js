@@ -45,6 +45,13 @@ export default {
       url.hostname = 'smatdesigns.com';
       return Response.redirect(url.toString(), request.method === 'GET' || request.method === 'HEAD' ? 301 : 308);
     }
+    // Consolidate the retired duplicate brand page, preserving the GBP website.
+    if ((request.method === 'GET' || request.method === 'HEAD') &&
+        ['/brands/zit-happens', '/brands/zit-happens/', '/brands/zit-happens/index.html'].includes(url.pathname)) {
+      const destination = new URL('https://zithappens.plushtrap.com/');
+      destination.search = url.search;
+      return Response.redirect(destination.toString(), 301);
+    }
     if (url.pathname === '/hub/') {
       url.pathname = '/hub';
       return Response.redirect(url.toString(), 308);
