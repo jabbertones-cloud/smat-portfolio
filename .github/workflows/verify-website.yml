@@ -5,6 +5,9 @@ on:
       - '**/*.html'
       - 'robots.txt'
       - 'sitemap.xml'
+      - '_worker.js'
+      - 'scripts/check_zit_canonical.py'
+      - 'scripts/test_zit_canonical.mjs'
       - 'scripts/check_site.py'
       - 'scripts/audit_live_links.py'
       - 'scripts/test_live_links.py'
@@ -18,6 +21,9 @@ on:
       - '**/*.html'
       - 'robots.txt'
       - 'sitemap.xml'
+      - '_worker.js'
+      - 'scripts/check_zit_canonical.py'
+      - 'scripts/test_zit_canonical.mjs'
       - 'scripts/check_site.py'
       - 'scripts/audit_live_links.py'
       - 'scripts/test_live_links.py'
@@ -47,3 +53,5 @@ jobs:
         run: python3 scripts/check_site.py
       - name: Test production link audit classification
         run: python3 -m unittest discover -s scripts -p 'test_live_links.py'
+      - name: Test exact cross-domain canonical redirect
+        run: node --test scripts/test_zit_canonical.mjs
